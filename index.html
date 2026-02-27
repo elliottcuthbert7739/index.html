@@ -1,1734 +1,1933 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elliott — New York</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --black: #0a0a09;
-    --charcoal: #1a1a17;
-    --slate: #2c2c28;
-    --warm-gray: #4a4a44;
-    --muted-gold: #b8a882;
-    --cream: #e8e2d6;
-    --off-white: #f4f0ea;
-    --parchment: #c8c0aa;
-    --text-dim: #7a7568;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--black);
-    color: var(--cream);
-    font-family: 'Barlow', sans-serif;
-    font-weight: 300;
-    overflow-x: hidden;
-    cursor: default;
-  }
-
-  /* NAVIGATION */
-  nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 100;
-    padding: 28px 60px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    mix-blend-mode: normal;
-    background: linear-gradient(to bottom, rgba(10,10,9,0.9) 0%, transparent 100%);
-  }
-
-  .nav-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    font-weight: 300;
-    letter-spacing: 4px;
-    color: var(--cream);
-    text-decoration: none;
-    text-transform: uppercase;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 48px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: var(--parchment);
-    text-decoration: none;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    font-weight: 400;
-    transition: color 0.3s;
-  }
-
-  .nav-links a:hover { color: var(--muted-gold); }
-
-  /* PAGE SECTIONS */
-  .page { display: none; animation: fadeIn 0.7s ease; }
-  .page.active { display: block; }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ===== HOME PAGE ===== */
-  .hero {
-    height: 100vh;
-    background: var(--charcoal);
-    display: flex;
-    align-items: flex-end;
-    padding: 0 60px 80px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-bg-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to bottom, transparent 60%, rgba(10,10,9,0.95) 100%),
-      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(255,255,255,0.018) 80px),
-      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(255,255,255,0.018) 80px);
-  }
-
-  .hero-accent {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 45%;
-    height: 100%;
-    background: linear-gradient(135deg, var(--slate) 0%, var(--charcoal) 60%);
-    clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
-  }
-
-  .hero-line {
-    position: absolute;
-    top: 50%;
-    right: 42%;
-    width: 1px;
-    height: 200px;
-    background: linear-gradient(to bottom, transparent, var(--muted-gold), transparent);
-    transform: translateY(-50%);
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 700px;
-  }
-
-  .hero-eyebrow {
-    font-size: 10px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: var(--muted-gold);
-    margin-bottom: 24px;
-    font-weight: 400;
-  }
-
-  .hero-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(56px, 8vw, 100px);
-    font-weight: 300;
-    line-height: 0.95;
-    color: var(--cream);
-    margin-bottom: 32px;
-  }
-
-  .hero-title em {
-    font-style: italic;
-    color: var(--muted-gold);
-  }
-
-  .hero-sub {
-    font-size: 14px;
-    line-height: 1.8;
-    color: var(--text-dim);
-    max-width: 440px;
-    margin-bottom: 48px;
-    letter-spacing: 0.5px;
-  }
-
-  .hero-cta {
-    display: inline-block;
-    padding: 16px 40px;
-    border: 1px solid var(--muted-gold);
-    color: var(--muted-gold);
-    text-decoration: none;
-    font-size: 10px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    font-weight: 400;
-    transition: all 0.4s;
-    cursor: pointer;
-    background: transparent;
-    font-family: 'Barlow', sans-serif;
-  }
-
-  .hero-cta:hover {
-    background: var(--muted-gold);
-    color: var(--black);
-  }
-
-  .hero-scroll {
-    position: absolute;
-    bottom: 32px;
-    right: 60px;
-    font-size: 9px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    writing-mode: vertical-rl;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .hero-scroll::before {
-    content: '';
-    width: 1px;
-    height: 48px;
-    background: var(--text-dim);
-  }
-
-  /* LIFESTYLE GRID */
-  .lifestyle-section {
-    background: var(--black);
-    padding: 120px 60px;
-  }
-
-  .section-label {
-    font-size: 10px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: var(--muted-gold);
-    margin-bottom: 16px;
-    font-weight: 400;
-  }
-
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(36px, 5vw, 60px);
-    font-weight: 300;
-    line-height: 1.1;
-    margin-bottom: 60px;
-    max-width: 500px;
-  }
-
-  .lifestyle-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: 320px 220px;
-    gap: 3px;
-  }
-
-  .grid-item {
-    position: relative;
-    overflow: hidden;
-    background: var(--charcoal);
-  }
-
-  .grid-item:first-child {
-    grid-column: 1 / 2;
-    grid-row: 1 / 3;
-  }
-
-  .grid-item-inner {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 28px;
-    background: linear-gradient(to top, rgba(10,10,9,0.85) 0%, transparent 60%);
-    transition: transform 0.6s ease;
-  }
-
-  .grid-item:hover .grid-item-inner { transform: none; }
-
-  .grid-item-icon {
-    font-size: 32px;
-    margin-bottom: 12px;
-    opacity: 0.6;
-  }
-
-  .grid-visual {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.6s ease;
-  }
-
-  .grid-item:hover .grid-visual { transform: scale(1.04); }
-
-  /* Warehouse visual */
-  .visual-warehouse {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(160deg, #1e1e1b 0%, #2a2a24 50%, #141410 100%);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .visual-warehouse::before {
-    content: '';
-    position: absolute;
-    top: 20%;
-    left: 10%;
-    right: 10%;
-    height: 60%;
-    background: repeating-linear-gradient(90deg,
-      transparent 0px, transparent 38px,
-      rgba(184,168,130,0.08) 38px, rgba(184,168,130,0.08) 40px
-    );
-  }
-
-  .visual-warehouse::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--muted-gold);
-    opacity: 0.4;
-  }
-
-  .wh-shelves {
-    position: absolute;
-    top: 30%;
-    left: 15%;
-    right: 15%;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .wh-shelf {
-    height: 2px;
-    background: rgba(184,168,130,0.2);
-    position: relative;
-  }
-
-  .wh-shelf::before {
-    content: '';
-    position: absolute;
-    top: -16px;
-    left: 0;
-    right: 0;
-    height: 14px;
-    background: repeating-linear-gradient(90deg,
-      rgba(184,168,130,0.1) 0px, rgba(184,168,130,0.1) 18px,
-      transparent 18px, transparent 22px
-    );
-  }
-
-  /* Fitness visual */
-  .visual-fitness {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(to bottom right, #1a1a17 0%, #252520 100%);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .visual-fitness::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 120px;
-    height: 120px;
-    border: 1px solid rgba(184,168,130,0.15);
-    border-radius: 50%;
-  }
-
-  .visual-fitness::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 60px;
-    height: 60px;
-    border: 1px solid rgba(184,168,130,0.3);
-    border-radius: 50%;
-  }
-
-  .fitness-bar {
-    position: absolute;
-    bottom: 30%;
-    left: 20%;
-    right: 20%;
-    height: 6px;
-    background: rgba(184,168,130,0.15);
-    border-radius: 3px;
-  }
-
-  .fitness-bar::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 65%;
-    height: 100%;
-    background: var(--muted-gold);
-    border-radius: 3px;
-    opacity: 0.7;
-  }
-
-  /* NY visual */
-  .visual-ny {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(to bottom, #0d0d0c 0%, #1a1a17 60%, #252520 100%);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .ny-skyline {
-    position: absolute;
-    bottom: 20%;
-    left: 0;
-    right: 0;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 3px;
-    padding: 0 20px;
-  }
-
-  .ny-building {
-    background: rgba(184,168,130,0.12);
-    border-top: 1px solid rgba(184,168,130,0.25);
-  }
-
-  .ny-reflection {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 20%;
-    background: linear-gradient(to bottom, rgba(184,168,130,0.05) 0%, transparent 100%);
-  }
-
-  /* Income visual */
-  .visual-income {
-    width: 100%;
-    height: 100%;
-    background: var(--slate);
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .income-chart {
-    display: flex;
-    align-items: flex-end;
-    gap: 8px;
-    height: 70px;
-  }
-
-  .income-bar-item {
-    width: 14px;
-    background: rgba(184,168,130,0.2);
-    border-radius: 2px 2px 0 0;
-    transition: background 0.3s;
-  }
-
-  .income-bar-item.highlight { background: rgba(184,168,130,0.7); }
-
-  /* Office visual */
-  .visual-office {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, #1e1e1a 0%, #2a2a26 100%);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .office-desk {
-    position: absolute;
-    bottom: 25%;
-    left: 15%;
-    right: 15%;
-    height: 2px;
-    background: rgba(184,168,130,0.25);
-  }
-
-  .office-monitor {
-    position: absolute;
-    bottom: 28%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 48px;
-    height: 34px;
-    border: 1px solid rgba(184,168,130,0.3);
-    background: rgba(184,168,130,0.05);
-  }
-
-  .office-monitor::before {
-    content: '';
-    position: absolute;
-    inset: 4px;
-    border-top: 1px solid rgba(184,168,130,0.2);
-    border-bottom: 1px solid rgba(184,168,130,0.2);
-  }
-
-  .grid-item-label {
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--parchment);
-    font-weight: 400;
-  }
-
-  .grid-item-desc {
-    font-size: 13px;
-    color: var(--text-dim);
-    margin-top: 4px;
-    line-height: 1.5;
-  }
-
-  /* STATS */
-  .stats-section {
-    background: var(--charcoal);
-    padding: 100px 60px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background-color: rgba(184,168,130,0.15);
-  }
-
-  .stat-item {
-    background: var(--charcoal);
-    padding: 60px 40px;
-    text-align: center;
-  }
-
-  .stat-number {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 56px;
-    font-weight: 300;
-    color: var(--cream);
-    line-height: 1;
-    margin-bottom: 8px;
-  }
-
-  .stat-gold { color: var(--muted-gold); }
-
-  .stat-label {
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    font-weight: 400;
-  }
-
-  /* PHILOSOPHY */
-  .philosophy-section {
-    background: var(--black);
-    padding: 140px 60px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 120px;
-    align-items: center;
-  }
-
-  .philosophy-quote {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(28px, 3vw, 44px);
-    font-style: italic;
-    font-weight: 300;
-    line-height: 1.4;
-    color: var(--cream);
-    position: relative;
-    padding-left: 32px;
-  }
-
-  .philosophy-quote::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 8px;
-    bottom: 8px;
-    width: 2px;
-    background: var(--muted-gold);
-  }
-
-  .philosophy-text p {
-    font-size: 14px;
-    line-height: 2;
-    color: var(--text-dim);
-    margin-bottom: 20px;
-    letter-spacing: 0.3px;
-  }
-
-  /* ===== STORY PAGE ===== */
-  .story-hero {
-    min-height: 60vh;
-    background: var(--charcoal);
-    display: flex;
-    align-items: flex-end;
-    padding: 120px 60px 80px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .story-hero-bg {
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-      -45deg,
-      transparent,
-      transparent 60px,
-      rgba(255,255,255,0.008) 60px,
-      rgba(255,255,255,0.008) 61px
-    );
-  }
-
-  .story-hero-number {
-    position: absolute;
-    right: 60px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 220px;
-    font-weight: 300;
-    color: rgba(184,168,130,0.06);
-    line-height: 1;
-    user-select: none;
-  }
-
-  .story-hero-content { position: relative; z-index: 2; }
-
-  .story-hero-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(48px, 7vw, 88px);
-    font-weight: 300;
-    line-height: 1;
-    margin-bottom: 20px;
-  }
-
-  .story-hero-sub {
-    font-size: 14px;
-    color: var(--text-dim);
-    max-width: 480px;
-    line-height: 1.8;
-    letter-spacing: 0.3px;
-  }
-
-  /* Timeline */
-  .timeline-section {
-    background: var(--black);
-    padding: 120px 60px;
-  }
-
-  .timeline {
-    position: relative;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 120px;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: linear-gradient(to bottom, transparent, rgba(184,168,130,0.3) 10%, rgba(184,168,130,0.3) 90%, transparent);
-  }
-
-  .timeline-item {
-    display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 60px;
-    margin-bottom: 80px;
-    position: relative;
-  }
-
-  .timeline-item::before {
-    content: '';
-    position: absolute;
-    left: 116px;
-    top: 8px;
-    width: 9px;
-    height: 9px;
-    background: var(--muted-gold);
-    border-radius: 50%;
-    box-shadow: 0 0 0 4px var(--black);
-  }
-
-  .timeline-year {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 14px;
-    color: var(--muted-gold);
-    font-weight: 300;
-    letter-spacing: 2px;
-    padding-top: 4px;
-    text-align: right;
-  }
-
-  .timeline-body-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 26px;
-    font-weight: 400;
-    color: var(--cream);
-    margin-bottom: 12px;
-    line-height: 1.2;
-  }
-
-  .timeline-body-text {
-    font-size: 14px;
-    line-height: 1.9;
-    color: var(--text-dim);
-    letter-spacing: 0.2px;
-  }
-
-  /* Values */
-  .values-section {
-    background: var(--charcoal);
-    padding: 120px 60px;
-  }
-
-  .values-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    margin-top: 60px;
-    background: rgba(184,168,130,0.1);
-  }
-
-  .value-card {
-    background: var(--charcoal);
-    padding: 56px 40px;
-    transition: background 0.3s;
-  }
-
-  .value-card:hover { background: var(--slate); }
-
-  .value-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 48px;
-    font-weight: 300;
-    color: rgba(184,168,130,0.25);
-    line-height: 1;
-    margin-bottom: 20px;
-  }
-
-  .value-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    font-weight: 400;
-    color: var(--cream);
-    margin-bottom: 12px;
-  }
-
-  .value-text {
-    font-size: 13px;
-    line-height: 1.9;
-    color: var(--text-dim);
-  }
-
-  /* Portrait section */
-  .portrait-section {
-    background: var(--black);
-    padding: 120px 60px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 100px;
-    align-items: center;
-  }
-
-  .portrait-visual {
-    aspect-ratio: 3/4;
-    background: var(--charcoal);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .portrait-visual-inner {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(160deg, var(--slate) 0%, var(--charcoal) 40%, #111110 100%);
-  }
-
-  .portrait-visual::before {
-    content: '';
-    position: absolute;
-    top: 40px;
-    right: 40px;
-    width: 60px;
-    height: 60px;
-    border-top: 1px solid rgba(184,168,130,0.4);
-    border-right: 1px solid rgba(184,168,130,0.4);
-    z-index: 2;
-  }
-
-  .portrait-visual::after {
-    content: '';
-    position: absolute;
-    bottom: 40px;
-    left: 40px;
-    width: 60px;
-    height: 60px;
-    border-bottom: 1px solid rgba(184,168,130,0.4);
-    border-left: 1px solid rgba(184,168,130,0.4);
-    z-index: 2;
-  }
-
-  .portrait-e {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 140px;
-    font-weight: 300;
-    color: rgba(184,168,130,0.08);
-    z-index: 1;
-  }
-
-  .portrait-content-eyebrow {
-    font-size: 10px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: var(--muted-gold);
-    margin-bottom: 20px;
-  }
-
-  .portrait-content-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(32px, 4vw, 48px);
-    font-weight: 300;
-    line-height: 1.2;
-    margin-bottom: 28px;
-    color: var(--cream);
-  }
-
-  .portrait-content-text {
-    font-size: 14px;
-    line-height: 2;
-    color: var(--text-dim);
-    margin-bottom: 16px;
-  }
-
-  /* ===== INNER CIRCLE PAGE ===== */
-  .ic-hero {
-    min-height: 100vh;
-    background: var(--charcoal);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 120px 60px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .ic-hero-ring {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 600px;
-    height: 600px;
-    border: 1px solid rgba(184,168,130,0.08);
-    border-radius: 50%;
-  }
-
-  .ic-hero-ring::after {
-    content: '';
-    position: absolute;
-    top: 10%;
-    left: 10%;
-    right: 10%;
-    bottom: 10%;
-    border: 1px solid rgba(184,168,130,0.05);
-    border-radius: 50%;
-  }
-
-  .ic-hero-content { position: relative; z-index: 2; max-width: 700px; }
-
-  .ic-hero-eyebrow {
-    font-size: 10px;
-    letter-spacing: 6px;
-    text-transform: uppercase;
-    color: var(--muted-gold);
-    margin-bottom: 28px;
-  }
-
-  .ic-hero-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(48px, 7vw, 88px);
-    font-weight: 300;
-    line-height: 1;
-    margin-bottom: 28px;
-  }
-
-  .ic-hero-sub {
-    font-size: 15px;
-    line-height: 1.9;
-    color: var(--text-dim);
-    max-width: 500px;
-    margin: 0 auto 48px;
-    letter-spacing: 0.3px;
-  }
-
-  /* What you get */
-  .ic-benefits {
-    background: var(--black);
-    padding: 120px 60px;
-  }
-
-  .benefits-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2px;
-    margin-top: 60px;
-    background: rgba(184,168,130,0.1);
-  }
-
-  .benefit-item {
-    background: var(--black);
-    padding: 60px 48px;
-    transition: background 0.4s;
-  }
-
-  .benefit-item:hover { background: var(--charcoal); }
-
-  .benefit-icon {
-    width: 40px;
-    height: 1px;
-    background: var(--muted-gold);
-    margin-bottom: 28px;
-  }
-
-  .benefit-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 24px;
-    font-weight: 400;
-    color: var(--cream);
-    margin-bottom: 16px;
-    line-height: 1.2;
-  }
-
-  .benefit-text {
-    font-size: 13px;
-    line-height: 1.9;
-    color: var(--text-dim);
-  }
-
-  /* Tiers */
-  .ic-tiers {
-    background: var(--charcoal);
-    padding: 120px 60px;
-  }
-
-  .tiers-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    margin-top: 60px;
-    background: rgba(184,168,130,0.1);
-  }
-
-  .tier-card {
-    background: var(--charcoal);
-    padding: 56px 40px;
-    position: relative;
-    transition: background 0.3s;
-  }
-
-  .tier-card:hover { background: var(--slate); }
-
-  .tier-card.featured {
-    background: var(--slate);
-  }
-
-  .tier-card.featured::before {
-    content: 'RECOMMENDED';
-    position: absolute;
-    top: -1px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--muted-gold);
-    color: var(--black);
-    font-size: 8px;
-    letter-spacing: 3px;
-    padding: 5px 14px;
-    font-weight: 500;
-  }
-
-  .tier-label {
-    font-size: 9px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--muted-gold);
-    margin-bottom: 16px;
-  }
-
-  .tier-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 32px;
-    font-weight: 300;
-    color: var(--cream);
-    margin-bottom: 8px;
-  }
-
-  .tier-price {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 48px;
-    font-weight: 300;
-    color: var(--cream);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .tier-period {
-    font-size: 11px;
-    color: var(--text-dim);
-    letter-spacing: 2px;
-    margin-bottom: 36px;
-  }
-
-  .tier-features {
-    list-style: none;
-    margin-bottom: 40px;
-  }
-
-  .tier-features li {
-    font-size: 13px;
-    color: var(--text-dim);
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(184,168,130,0.08);
-    padding-left: 16px;
-    position: relative;
-    line-height: 1.5;
-  }
-
-  .tier-features li::before {
-    content: '—';
-    position: absolute;
-    left: 0;
-    color: var(--muted-gold);
-    font-size: 11px;
-  }
-
-  .tier-btn {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    border: 1px solid rgba(184,168,130,0.4);
-    background: transparent;
-    color: var(--parchment);
-    font-family: 'Barlow', sans-serif;
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.3s;
-    font-weight: 400;
-  }
-
-  .tier-btn:hover,
-  .tier-card.featured .tier-btn {
-    background: var(--muted-gold);
-    border-color: var(--muted-gold);
-    color: var(--black);
-  }
-
-  /* Form section */
-  .ic-form-section {
-    background: var(--black);
-    padding: 120px 60px;
-    max-width: 700px;
-    margin: 0 auto;
-  }
-
-  .ic-form-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(36px, 5vw, 56px);
-    font-weight: 300;
-    line-height: 1.1;
-    margin-bottom: 12px;
-    text-align: center;
-  }
-
-  .ic-form-sub {
-    font-size: 13px;
-    color: var(--text-dim);
-    text-align: center;
-    margin-bottom: 56px;
-    letter-spacing: 0.3px;
-    line-height: 1.8;
-  }
-
-  .form-group {
-    margin-bottom: 24px;
-  }
-
-  .form-label {
-    display: block;
-    font-size: 9px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    margin-bottom: 10px;
-    font-weight: 400;
-  }
-
-  .form-input {
-    width: 100%;
-    background: var(--charcoal);
-    border: 1px solid rgba(184,168,130,0.15);
-    padding: 16px 20px;
-    color: var(--cream);
-    font-family: 'Barlow', sans-serif;
-    font-size: 14px;
-    font-weight: 300;
-    outline: none;
-    transition: border-color 0.3s;
-  }
-
-  .form-input:focus {
-    border-color: rgba(184,168,130,0.5);
-  }
-
-  .form-input::placeholder { color: var(--warm-gray); }
-
-  .form-select {
-    width: 100%;
-    background: var(--charcoal);
-    border: 1px solid rgba(184,168,130,0.15);
-    padding: 16px 20px;
-    color: var(--cream);
-    font-family: 'Barlow', sans-serif;
-    font-size: 14px;
-    font-weight: 300;
-    outline: none;
-    appearance: none;
-    cursor: pointer;
-    transition: border-color 0.3s;
-  }
-
-  .form-select:focus { border-color: rgba(184,168,130,0.5); }
-
-  .form-select option { background: var(--charcoal); }
-
-  .form-submit {
-    width: 100%;
-    padding: 18px;
-    background: var(--muted-gold);
-    border: none;
-    color: var(--black);
-    font-family: 'Barlow', sans-serif;
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.3s;
-    margin-top: 12px;
-  }
-
-  .form-submit:hover { background: var(--cream); }
-
-  .form-note {
-    font-size: 11px;
-    color: var(--text-dim);
-    text-align: center;
-    margin-top: 20px;
-    letter-spacing: 1px;
-  }
-
-  /* FOOTER */
-  footer {
-    background: var(--charcoal);
-    padding: 60px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid rgba(184,168,130,0.1);
-  }
-
-  .footer-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 20px;
-    font-weight: 300;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--cream);
-  }
-
-  .footer-copy {
-    font-size: 11px;
-    color: var(--text-dim);
-    letter-spacing: 1px;
-  }
-
-  .footer-tagline {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 14px;
-    color: var(--muted-gold);
-    opacity: 0.7;
-  }
-
-  /* Notification */
-  .notification {
-    position: fixed;
-    bottom: 32px;
-    right: 32px;
-    background: var(--muted-gold);
-    color: var(--black);
-    padding: 16px 28px;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    font-weight: 500;
-    z-index: 999;
-    transform: translateY(100px);
-    opacity: 0;
-    transition: all 0.4s ease;
-  }
-
-  .notification.show {
-    transform: translateY(0);
-    opacity: 1;
-  }
-
-  /* RESPONSIVE */
-  @media (max-width: 900px) {
-    nav { padding: 20px 24px; }
-    .nav-links { gap: 24px; }
-    .hero, .lifestyle-section, .philosophy-section, .story-hero, .timeline-section,
-    .values-section, .portrait-section, .ic-hero, .ic-benefits, .ic-tiers,
-    .ic-form-section { padding-left: 24px; padding-right: 24px; }
-    .hero-title { font-size: 52px; }
-    .lifestyle-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-    .grid-item:first-child { grid-column: 1 / 3; grid-row: auto; height: 280px; }
-    .stats-section { grid-template-columns: repeat(2, 1fr); padding: 60px 24px; }
-    .philosophy-section { grid-template-columns: 1fr; gap: 48px; }
-    .values-grid { grid-template-columns: 1fr; }
-    .portrait-section { grid-template-columns: 1fr; gap: 48px; }
-    .portrait-visual { aspect-ratio: 4/3; }
-    .tiers-grid { grid-template-columns: 1fr; }
-    .benefits-grid { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 16px; text-align: center; }
-    .timeline::before { left: 80px; }
-    .timeline-item { grid-template-columns: 80px 1fr; gap: 32px; }
-    .timeline-item::before { left: 76px; }
-  }
-
-  @media (max-width: 600px) {
-    .nav-links { display: none; }
-    .hero-cta { display: inline-block; }
-    .hero-scroll { display: none; }
-    .ic-hero-ring { width: 300px; height: 300px; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elliott — New York</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0a09;
+      --charcoal: #1a1a17;
+      --slate: #2c2c28;
+      --warm-gray: #4a4a44;
+      --muted-gold: #b8a882;
+      --cream: #e8e2d6;
+      --off-white: #f4f0ea;
+      --parchment: #c8c0aa;
+      --text-dim: #7a7568;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 28px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      mix-blend-mode: normal;
+      background: linear-gradient(to bottom, rgba(10, 10, 9, 0.9) 0%, transparent 100%);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      color: var(--cream);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 48px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--parchment);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 400;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--muted-gold);
+    }
+
+    /* PAGE SECTIONS */
+    .page {
+      display: none;
+      animation: fadeIn 0.7s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== HOME PAGE ===== */
+    .hero {
+      height: 100vh;
+      background: var(--charcoal);
+      display: flex;
+      align-items: flex-end;
+      padding: 0 60px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to bottom, transparent 60%, rgba(10, 10, 9, 0.95) 100%),
+        repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(255, 255, 255, 0.018) 80px),
+        repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(255, 255, 255, 0.018) 80px);
+    }
+
+    .hero-accent {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--slate) 0%, var(--charcoal) 60%);
+      clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+
+    .hero-line {
+      position: absolute;
+      top: 50%;
+      right: 42%;
+      width: 1px;
+      height: 200px;
+      background: linear-gradient(to bottom, transparent, var(--muted-gold), transparent);
+      transform: translateY(-50%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--muted-gold);
+      margin-bottom: 24px;
+      font-weight: 400;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(56px, 8vw, 100px);
+      font-weight: 300;
+      line-height: 0.95;
+      color: var(--cream);
+      margin-bottom: 32px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--muted-gold);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-dim);
+      max-width: 440px;
+      margin-bottom: 48px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 16px 40px;
+      border: 1px solid var(--muted-gold);
+      color: var(--muted-gold);
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 400;
+      transition: all 0.4s;
+      cursor: pointer;
+      background: transparent;
+      font-family: 'Barlow', sans-serif;
+    }
+
+    .hero-cta:hover {
+      background: var(--muted-gold);
+      color: var(--black);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      right: 60px;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      writing-mode: vertical-rl;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-scroll::before {
+      content: '';
+      width: 1px;
+      height: 48px;
+      background: var(--text-dim);
+    }
+
+    /* LIFESTYLE GRID */
+    .lifestyle-section {
+      background: var(--black);
+      padding: 120px 60px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--muted-gold);
+      margin-bottom: 16px;
+      font-weight: 400;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 60px;
+      max-width: 500px;
+    }
+
+    .lifestyle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 320px 220px;
+      gap: 3px;
+    }
+
+    .grid-item {
+      position: relative;
+      overflow: hidden;
+      background: var(--charcoal);
+    }
+
+    .grid-item:first-child {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+    }
+
+    .grid-item-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      background: linear-gradient(to top, rgba(10, 10, 9, 0.85) 0%, transparent 60%);
+      transition: transform 0.6s ease;
+    }
+
+    .grid-item:hover .grid-item-inner {
+      transform: none;
+    }
+
+    .grid-item-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+      opacity: 0.6;
+    }
+
+    .grid-visual {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s ease;
+    }
+
+    .grid-item:hover .grid-visual {
+      transform: scale(1.04);
+    }
+
+    /* Warehouse visual */
+    .visual-warehouse {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #1e1e1b 0%, #2a2a24 50%, #141410 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual-warehouse::before {
+      content: '';
+      position: absolute;
+      top: 20%;
+      left: 10%;
+      right: 10%;
+      height: 60%;
+      background: repeating-linear-gradient(90deg,
+          transparent 0px, transparent 38px,
+          rgba(184, 168, 130, 0.08) 38px, rgba(184, 168, 130, 0.08) 40px);
+    }
+
+    .visual-warehouse::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--muted-gold);
+      opacity: 0.4;
+    }
+
+    .wh-shelves {
+      position: absolute;
+      top: 30%;
+      left: 15%;
+      right: 15%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .wh-shelf {
+      height: 2px;
+      background: rgba(184, 168, 130, 0.2);
+      position: relative;
+    }
+
+    .wh-shelf::before {
+      content: '';
+      position: absolute;
+      top: -16px;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background: repeating-linear-gradient(90deg,
+          rgba(184, 168, 130, 0.1) 0px, rgba(184, 168, 130, 0.1) 18px,
+          transparent 18px, transparent 22px);
+    }
+
+    /* Fitness visual */
+    .visual-fitness {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom right, #1a1a17 0%, #252520 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual-fitness::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120px;
+      height: 120px;
+      border: 1px solid rgba(184, 168, 130, 0.15);
+      border-radius: 50%;
+    }
+
+    .visual-fitness::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      border: 1px solid rgba(184, 168, 130, 0.3);
+      border-radius: 50%;
+    }
+
+    .fitness-bar {
+      position: absolute;
+      bottom: 30%;
+      left: 20%;
+      right: 20%;
+      height: 6px;
+      background: rgba(184, 168, 130, 0.15);
+      border-radius: 3px;
+    }
+
+    .fitness-bar::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 65%;
+      height: 100%;
+      background: var(--muted-gold);
+      border-radius: 3px;
+      opacity: 0.7;
+    }
+
+    /* NY visual */
+    .visual-ny {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, #0d0d0c 0%, #1a1a17 60%, #252520 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ny-skyline {
+      position: absolute;
+      bottom: 20%;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+      padding: 0 20px;
+    }
+
+    .ny-building {
+      background: rgba(184, 168, 130, 0.12);
+      border-top: 1px solid rgba(184, 168, 130, 0.25);
+    }
+
+    .ny-reflection {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 20%;
+      background: linear-gradient(to bottom, rgba(184, 168, 130, 0.05) 0%, transparent 100%);
+    }
+
+    /* Income visual */
+    .visual-income {
+      width: 100%;
+      height: 100%;
+      background: var(--slate);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .income-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 70px;
+    }
+
+    .income-bar-item {
+      width: 14px;
+      background: rgba(184, 168, 130, 0.2);
+      border-radius: 2px 2px 0 0;
+      transition: background 0.3s;
+    }
+
+    .income-bar-item.highlight {
+      background: rgba(184, 168, 130, 0.7);
+    }
+
+    /* Office visual */
+    .visual-office {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1e1e1a 0%, #2a2a26 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .office-desk {
+      position: absolute;
+      bottom: 25%;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: rgba(184, 168, 130, 0.25);
+    }
+
+    .office-monitor {
+      position: absolute;
+      bottom: 28%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 34px;
+      border: 1px solid rgba(184, 168, 130, 0.3);
+      background: rgba(184, 168, 130, 0.05);
+    }
+
+    .office-monitor::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-top: 1px solid rgba(184, 168, 130, 0.2);
+      border-bottom: 1px solid rgba(184, 168, 130, 0.2);
+    }
+
+    .grid-item-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--parchment);
+      font-weight: 400;
+    }
+
+    .grid-item-desc {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* STATS */
+    .stats-section {
+      background: var(--charcoal);
+      padding: 100px 60px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background-color: rgba(184, 168, 130, 0.15);
+    }
+
+    .stat-item {
+      background: var(--charcoal);
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-gold {
+      color: var(--muted-gold);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      font-weight: 400;
+    }
+
+    /* PHILOSOPHY */
+    .philosophy-section {
+      background: var(--black);
+      padding: 140px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 120px;
+      align-items: center;
+    }
+
+    .philosophy-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 3vw, 44px);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.4;
+      color: var(--cream);
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .philosophy-quote::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--muted-gold);
+    }
+
+    .philosophy-text p {
+      font-size: 14px;
+      line-height: 2;
+      color: var(--text-dim);
+      margin-bottom: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    /* ===== STORY PAGE ===== */
+    .story-hero {
+      min-height: 60vh;
+      background: var(--charcoal);
+      display: flex;
+      align-items: flex-end;
+      padding: 120px 60px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(-45deg,
+          transparent,
+          transparent 60px,
+          rgba(255, 255, 255, 0.008) 60px,
+          rgba(255, 255, 255, 0.008) 61px);
+    }
+
+    .story-hero-number {
+      position: absolute;
+      right: 60px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 220px;
+      font-weight: 300;
+      color: rgba(184, 168, 130, 0.06);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .story-hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .story-hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .story-hero-sub {
+      font-size: 14px;
+      color: var(--text-dim);
+      max-width: 480px;
+      line-height: 1.8;
+      letter-spacing: 0.3px;
+    }
+
+    /* Timeline */
+    .timeline-section {
+      background: var(--black);
+      padding: 120px 60px;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 120px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(184, 168, 130, 0.3) 10%, rgba(184, 168, 130, 0.3) 90%, transparent);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 60px;
+      margin-bottom: 80px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 116px;
+      top: 8px;
+      width: 9px;
+      height: 9px;
+      background: var(--muted-gold);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px var(--black);
+    }
+
+    .timeline-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      color: var(--muted-gold);
+      font-weight: 300;
+      letter-spacing: 2px;
+      padding-top: 4px;
+      text-align: right;
+    }
+
+    .timeline-body-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .timeline-body-text {
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--text-dim);
+      letter-spacing: 0.2px;
+    }
+
+    /* Values */
+    .values-section {
+      background: var(--charcoal);
+      padding: 120px 60px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+      background: rgba(184, 168, 130, 0.1);
+    }
+
+    .value-card {
+      background: var(--charcoal);
+      padding: 56px 40px;
+      transition: background 0.3s;
+    }
+
+    .value-card:hover {
+      background: var(--slate);
+    }
+
+    .value-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: rgba(184, 168, 130, 0.25);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .value-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    .value-text {
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--text-dim);
+    }
+
+    /* Portrait section */
+    .portrait-section {
+      background: var(--black);
+      padding: 120px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .portrait-visual {
+      aspect-ratio: 3/4;
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portrait-visual-inner {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, var(--slate) 0%, var(--charcoal) 40%, #111110 100%);
+    }
+
+    .portrait-visual::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      width: 60px;
+      height: 60px;
+      border-top: 1px solid rgba(184, 168, 130, 0.4);
+      border-right: 1px solid rgba(184, 168, 130, 0.4);
+      z-index: 2;
+    }
+
+    .portrait-visual::after {
+      content: '';
+      position: absolute;
+      bottom: 40px;
+      left: 40px;
+      width: 60px;
+      height: 60px;
+      border-bottom: 1px solid rgba(184, 168, 130, 0.4);
+      border-left: 1px solid rgba(184, 168, 130, 0.4);
+      z-index: 2;
+    }
+
+    .portrait-e {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 140px;
+      font-weight: 300;
+      color: rgba(184, 168, 130, 0.08);
+      z-index: 1;
+    }
+
+    .portrait-content-eyebrow {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--muted-gold);
+      margin-bottom: 20px;
+    }
+
+    .portrait-content-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 28px;
+      color: var(--cream);
+    }
+
+    .portrait-content-text {
+      font-size: 14px;
+      line-height: 2;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    /* ===== INNER CIRCLE PAGE ===== */
+    .ic-hero {
+      min-height: 100vh;
+      background: var(--charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ic-hero-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      border: 1px solid rgba(184, 168, 130, 0.08);
+      border-radius: 50%;
+    }
+
+    .ic-hero-ring::after {
+      content: '';
+      position: absolute;
+      top: 10%;
+      left: 10%;
+      right: 10%;
+      bottom: 10%;
+      border: 1px solid rgba(184, 168, 130, 0.05);
+      border-radius: 50%;
+    }
+
+    .ic-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .ic-hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--muted-gold);
+      margin-bottom: 28px;
+    }
+
+    .ic-hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 28px;
+    }
+
+    .ic-hero-sub {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--text-dim);
+      max-width: 500px;
+      margin: 0 auto 48px;
+      letter-spacing: 0.3px;
+    }
+
+    /* What you get */
+    .ic-benefits {
+      background: var(--black);
+      padding: 120px 60px;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+      background: rgba(184, 168, 130, 0.1);
+    }
+
+    .benefit-item {
+      background: var(--black);
+      padding: 60px 48px;
+      transition: background 0.4s;
+    }
+
+    .benefit-item:hover {
+      background: var(--charcoal);
+    }
+
+    .benefit-icon {
+      width: 40px;
+      height: 1px;
+      background: var(--muted-gold);
+      margin-bottom: 28px;
+    }
+
+    .benefit-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .benefit-text {
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--text-dim);
+    }
+
+    /* Tiers */
+    .ic-tiers {
+      background: var(--charcoal);
+      padding: 120px 60px;
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+      background: rgba(184, 168, 130, 0.1);
+    }
+
+    .tier-card {
+      background: var(--charcoal);
+      padding: 56px 40px;
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    .tier-card:hover {
+      background: var(--slate);
+    }
+
+    .tier-card.featured {
+      background: var(--slate);
+    }
+
+    .tier-card.featured::before {
+      content: 'RECOMMENDED';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--muted-gold);
+      color: var(--black);
+      font-size: 8px;
+      letter-spacing: 3px;
+      padding: 5px 14px;
+      font-weight: 500;
+    }
+
+    .tier-label {
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted-gold);
+      margin-bottom: 16px;
+    }
+
+    .tier-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .tier-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .tier-period {
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+      margin-bottom: 36px;
+    }
+
+    .tier-features {
+      list-style: none;
+      margin-bottom: 40px;
+    }
+
+    .tier-features li {
+      font-size: 13px;
+      color: var(--text-dim);
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(184, 168, 130, 0.08);
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .tier-features li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--muted-gold);
+      font-size: 11px;
+    }
+
+    .tier-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: 1px solid rgba(184, 168, 130, 0.4);
+      background: transparent;
+      color: var(--parchment);
+      font-family: 'Barlow', sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 400;
+    }
+
+    .tier-btn:hover,
+    .tier-card.featured .tier-btn {
+      background: var(--muted-gold);
+      border-color: var(--muted-gold);
+      color: var(--black);
+    }
+
+    /* Form section */
+    .ic-form-section {
+      background: var(--black);
+      padding: 120px 60px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .ic-form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .ic-form-sub {
+      font-size: 13px;
+      color: var(--text-dim);
+      text-align: center;
+      margin-bottom: 56px;
+      letter-spacing: 0.3px;
+      line-height: 1.8;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+      font-weight: 400;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--charcoal);
+      border: 1px solid rgba(184, 168, 130, 0.15);
+      padding: 16px 20px;
+      color: var(--cream);
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-input:focus {
+      border-color: rgba(184, 168, 130, 0.5);
+    }
+
+    .form-input::placeholder {
+      color: var(--warm-gray);
+    }
+
+    .form-select {
+      width: 100%;
+      background: var(--charcoal);
+      border: 1px solid rgba(184, 168, 130, 0.15);
+      padding: 16px 20px;
+      color: var(--cream);
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      outline: none;
+      appearance: none;
+      cursor: pointer;
+      transition: border-color 0.3s;
+    }
+
+    .form-select:focus {
+      border-color: rgba(184, 168, 130, 0.5);
+    }
+
+    .form-select option {
+      background: var(--charcoal);
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 18px;
+      background: var(--muted-gold);
+      border: none;
+      color: var(--black);
+      font-family: 'Barlow', sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 12px;
+    }
+
+    .form-submit:hover {
+      background: var(--cream);
+    }
+
+    .form-note {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-align: center;
+      margin-top: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal);
+      padding: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(184, 168, 130, 0.1);
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+    }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--muted-gold);
+      opacity: 0.7;
+    }
+
+    /* Notification */
+    .notification {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      background: var(--muted-gold);
+      color: var(--black);
+      padding: 16px 28px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      z-index: 999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+
+    .notification.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav {
+        padding: 20px 24px;
+      }
+
+      .nav-links {
+        gap: 24px;
+      }
+
+      .hero,
+      .lifestyle-section,
+      .philosophy-section,
+      .story-hero,
+      .timeline-section,
+      .values-section,
+      .portrait-section,
+      .ic-hero,
+      .ic-benefits,
+      .ic-tiers,
+      .ic-form-section {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .hero-title {
+        font-size: 52px;
+      }
+
+      .lifestyle-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+
+      .grid-item:first-child {
+        grid-column: 1 / 3;
+        grid-row: auto;
+        height: 280px;
+      }
+
+      .stats-section {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 60px 24px;
+      }
+
+      .philosophy-section {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-section {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .portrait-visual {
+        aspect-ratio: 4/3;
+      }
+
+      .tiers-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+
+      .timeline::before {
+        left: 80px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 80px 1fr;
+        gap: 32px;
+      }
+
+      .timeline-item::before {
+        left: 76px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-cta {
+        display: inline-block;
+      }
+
+      .hero-scroll {
+        display: none;
+      }
+
+      .ic-hero-ring {
+        width: 300px;
+        height: 300px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- NAVIGATION -->
-<nav>
-  <a class="nav-logo" href="#" onclick="showPage('home'); return false;">Elliott</a>
-  <ul class="nav-links">
-    <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
-    <li><a href="#" onclick="showPage('story'); return false;">Story</a></li>
-    <li><a href="#" onclick="showPage('circle'); return false;">Inner Circle</a></li>
-  </ul>
-</nav>
+  <!-- NAVIGATION -->
+  <nav>
+    <a class="nav-logo" href="#" onclick="showPage('home'); return false;">Elliott</a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+      <li><a href="#" onclick="showPage('story'); return false;">Story</a></li>
+      <li><a href="#" onclick="showPage('circle'); return false;">Inner Circle</a></li>
+    </ul>
+  </nav>
 
-<!-- ===== HOME PAGE ===== -->
-<div id="home" class="page active">
+  <!-- ===== HOME PAGE ===== -->
+  <div id="home" class="page active">
 
-  <section class="hero">
-    <div class="hero-bg-grid"></div>
-    <div class="hero-accent"></div>
-    <div class="hero-line"></div>
+    <section class="hero">
+      <div class="hero-bg-grid"></div>
+      <div class="hero-accent"></div>
+      <div class="hero-line"></div>
 
-    <div class="hero-content">
-      <p class="hero-eyebrow">New York · Business · Legacy</p>
-      <h1 class="hero-title">Build What<br><em>Endures.</em></h1>
-      <p class="hero-sub">From the warehouse floors to boardrooms — Elliott built a multi-figure operation with quiet discipline and an unwillingness to settle. Now he shows others how.</p>
-      <button class="hero-cta" onclick="showPage('circle')">Apply to the Inner Circle</button>
-    </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">New York · Business · Legacy</p>
+        <h1 class="hero-title">Build What<br><em>Endures.</em></h1>
+        <p class="hero-sub">From the warehouse floors to boardrooms — Elliott built a multi-figure operation with quiet
+          discipline and an unwillingness to settle. Now he shows others how.</p>
+        <button class="hero-cta" onclick="showPage('circle')">Apply to the Inner Circle</button>
+      </div>
 
-    <div class="hero-scroll">Scroll</div>
-  </section>
+      <div class="hero-scroll">Scroll</div>
+    </section>
 
-  <section class="lifestyle-section">
-    <p class="section-label">The Life</p>
-    <h2 class="section-title">Every Detail,<br>Earned.</h2>
+    <section class="lifestyle-section">
+      <p class="section-label">The Life</p>
+      <h2 class="section-title">Every Detail,<br>Earned.</h2>
 
-    <div class="lifestyle-grid">
-      <!-- Warehouse -->
-      <div class="grid-item" style="height: auto;">
-        <div class="grid-visual">
-          <div class="visual-warehouse">
-            <div class="wh-shelves">
-              <div class="wh-shelf"></div>
-              <div class="wh-shelf"></div>
-              <div class="wh-shelf"></div>
-              <div class="wh-shelf"></div>
+      <div class="lifestyle-grid">
+        <!-- Warehouse -->
+        <div class="grid-item" style="height: auto;">
+          <div class="grid-visual">
+            <div class="visual-warehouse">
+              <div class="wh-shelves">
+                <div class="wh-shelf"></div>
+                <div class="wh-shelf"></div>
+                <div class="wh-shelf"></div>
+                <div class="wh-shelf"></div>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="grid-item-inner">
-          <div class="grid-item-label">The Warehouse</div>
-          <div class="grid-item-desc">Where product ships daily and margins compound</div>
-        </div>
-      </div>
-
-      <!-- New York -->
-      <div class="grid-item">
-        <div class="grid-visual">
-          <div class="visual-ny">
-            <div class="ny-skyline">
-              <div class="ny-building" style="width:16px;height:80px;"></div>
-              <div class="ny-building" style="width:22px;height:110px;"></div>
-              <div class="ny-building" style="width:14px;height:60px;"></div>
-              <div class="ny-building" style="width:28px;height:130px;"></div>
-              <div class="ny-building" style="width:18px;height:95px;"></div>
-              <div class="ny-building" style="width:12px;height:55px;"></div>
-              <div class="ny-building" style="width:24px;height:105px;"></div>
-              <div class="ny-building" style="width:20px;height:75px;"></div>
-              <div class="ny-building" style="width:16px;height:85px;"></div>
-            </div>
-            <div class="ny-reflection"></div>
+          <div class="grid-item-inner">
+            <div class="grid-item-label">The Warehouse</div>
+            <div class="grid-item-desc">Where product ships daily and margins compound</div>
           </div>
         </div>
-        <div class="grid-item-inner">
-          <div class="grid-item-label">New York Base</div>
-          <div class="grid-item-desc">Operating in the city that forges operators</div>
-        </div>
-      </div>
 
-      <!-- Fitness -->
-      <div class="grid-item">
-        <div class="grid-visual">
-          <div class="visual-fitness">
-            <div class="fitness-bar"></div>
-          </div>
-        </div>
-        <div class="grid-item-inner">
-          <div class="grid-item-label">Discipline First</div>
-          <div class="grid-item-desc">The body is the first business to master</div>
-        </div>
-      </div>
-
-      <!-- Income -->
-      <div class="grid-item">
-        <div class="grid-visual">
-          <div class="visual-income">
-            <div class="income-chart">
-              <div class="income-bar-item" style="height:22px;"></div>
-              <div class="income-bar-item" style="height:32px;"></div>
-              <div class="income-bar-item" style="height:28px;"></div>
-              <div class="income-bar-item" style="height:44px;"></div>
-              <div class="income-bar-item highlight" style="height:58px;"></div>
-              <div class="income-bar-item highlight" style="height:65px;"></div>
+        <!-- New York -->
+        <div class="grid-item">
+          <div class="grid-visual">
+            <div class="visual-ny">
+              <div class="ny-skyline">
+                <div class="ny-building" style="width:16px;height:80px;"></div>
+                <div class="ny-building" style="width:22px;height:110px;"></div>
+                <div class="ny-building" style="width:14px;height:60px;"></div>
+                <div class="ny-building" style="width:28px;height:130px;"></div>
+                <div class="ny-building" style="width:18px;height:95px;"></div>
+                <div class="ny-building" style="width:12px;height:55px;"></div>
+                <div class="ny-building" style="width:24px;height:105px;"></div>
+                <div class="ny-building" style="width:20px;height:75px;"></div>
+                <div class="ny-building" style="width:16px;height:85px;"></div>
+              </div>
+              <div class="ny-reflection"></div>
             </div>
           </div>
-        </div>
-        <div class="grid-item-inner">
-          <div class="grid-item-label">Results Only</div>
-          <div class="grid-item-desc">No vanity metrics. Revenue, margin, time.</div>
-        </div>
-      </div>
-
-      <!-- Office -->
-      <div class="grid-item">
-        <div class="grid-visual">
-          <div class="visual-office">
-            <div class="office-monitor"></div>
-            <div class="office-desk"></div>
+          <div class="grid-item-inner">
+            <div class="grid-item-label">New York Base</div>
+            <div class="grid-item-desc">Operating in the city that forges operators</div>
           </div>
         </div>
-        <div class="grid-item-inner">
-          <div class="grid-item-label">The Operation</div>
-          <div class="grid-item-desc">Systems built to run without you present</div>
+
+        <!-- Fitness -->
+        <div class="grid-item">
+          <div class="grid-visual">
+            <div class="visual-fitness">
+              <div class="fitness-bar"></div>
+            </div>
+          </div>
+          <div class="grid-item-inner">
+            <div class="grid-item-label">Discipline First</div>
+            <div class="grid-item-desc">The body is the first business to master</div>
+          </div>
+        </div>
+
+        <!-- Income -->
+        <div class="grid-item">
+          <div class="grid-visual">
+            <div class="visual-income">
+              <div class="income-chart">
+                <div class="income-bar-item" style="height:22px;"></div>
+                <div class="income-bar-item" style="height:32px;"></div>
+                <div class="income-bar-item" style="height:28px;"></div>
+                <div class="income-bar-item" style="height:44px;"></div>
+                <div class="income-bar-item highlight" style="height:58px;"></div>
+                <div class="income-bar-item highlight" style="height:65px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="grid-item-inner">
+            <div class="grid-item-label">Results Only</div>
+            <div class="grid-item-desc">No vanity metrics. Revenue, margin, time.</div>
+          </div>
+        </div>
+
+        <!-- Office -->
+        <div class="grid-item">
+          <div class="grid-visual">
+            <div class="visual-office">
+              <div class="office-monitor"></div>
+              <div class="office-desk"></div>
+            </div>
+          </div>
+          <div class="grid-item-inner">
+            <div class="grid-item-label">The Operation</div>
+            <div class="grid-item-desc">Systems built to run without you present</div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="stats-section">
-    <div class="stat-item">
-      <div class="stat-number">$<span class="stat-gold">4M</span></div>
-      <div class="stat-label">Annual Revenue</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number stat-gold">7</div>
-      <div class="stat-label">Years Operating</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">200<span class="stat-gold">+</span></div>
-      <div class="stat-label">Students Mentored</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number stat-gold">1</div>
-      <div class="stat-label">City. New York.</div>
-    </div>
-  </section>
+    <section class="stats-section">
+      <div class="stat-item">
+        <div class="stat-number">$<span class="stat-gold">4M</span></div>
+        <div class="stat-label">Annual Revenue</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number stat-gold">7</div>
+        <div class="stat-label">Years Operating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">200<span class="stat-gold">+</span></div>
+        <div class="stat-label">Students Mentored</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number stat-gold">1</div>
+        <div class="stat-label">City. New York.</div>
+      </div>
+    </section>
 
-  <section class="philosophy-section">
-    <div class="philosophy-quote">
-      "Most people optimize for looking successful. I optimize for being untouchable."
-    </div>
-    <div class="philosophy-text">
-      <p>Elliott didn't inherit contacts, capital, or clarity. He built each from the ground up — learning by doing, losing, and returning.</p>
-      <p>The businesses he runs now are quiet. No viral posts. No celebrity endorsements. Just systems, margins, and the satisfaction of knowing the machine runs without him having to be in the room.</p>
-      <p>His mentorship is selective for a reason: he teaches people who are ready to stop consuming content and start building assets.</p>
-      <button class="hero-cta" onclick="showPage('story')" style="margin-top: 16px;">Read His Story</button>
-    </div>
-  </section>
+    <section class="philosophy-section">
+      <div class="philosophy-quote">
+        "Most people optimize for looking successful. I optimize for being untouchable."
+      </div>
+      <div class="philosophy-text">
+        <p>Elliott didn't inherit contacts, capital, or clarity. He built each from the ground up — learning by doing,
+          losing, and returning.</p>
+        <p>The businesses he runs now are quiet. No viral posts. No celebrity endorsements. Just systems, margins, and
+          the satisfaction of knowing the machine runs without him having to be in the room.</p>
+        <p>His mentorship is selective for a reason: he teaches people who are ready to stop consuming content and start
+          building assets.</p>
+        <button class="hero-cta" onclick="showPage('story')" style="margin-top: 16px;">Read His Story</button>
+      </div>
+    </section>
 
-  <footer>
-    <div class="footer-logo">Elliott</div>
-    <div class="footer-tagline">"Build what endures."</div>
-    <div class="footer-copy">© 2024 Elliott. New York.</div>
-  </footer>
-</div>
+    <footer>
+      <div class="footer-logo">Elliott</div>
+      <div class="footer-tagline">"Build what endures."</div>
+      <div class="footer-copy">© 2024 Elliott. New York.</div>
+    </footer>
+  </div>
 
-<!-- ===== STORY PAGE ===== -->
-<div id="story" class="page">
+  <!-- ===== STORY PAGE ===== -->
+  <div id="story" class="page">
 
-  <section class="story-hero">
-    <div class="story-hero-bg"></div>
-    <div class="story-hero-number">I</div>
-    <div class="story-hero-content">
-      <p class="section-label" style="margin-bottom:20px;">The Story</p>
-      <h1 class="story-hero-title">Not Overnight.<br>Over Years.</h1>
-      <p class="story-hero-sub">A chronology of decisions, failures, and the unglamorous work that built something real in New York City.</p>
-    </div>
-  </section>
+    <section class="story-hero">
+      <div class="story-hero-bg"></div>
+      <div class="story-hero-number">I</div>
+      <div class="story-hero-content">
+        <p class="section-label" style="margin-bottom:20px;">The Story</p>
+        <h1 class="story-hero-title">Not Overnight.<br>Over Years.</h1>
+        <p class="story-hero-sub">A chronology of decisions, failures, and the unglamorous work that built something
+          real in New York City.</p>
+      </div>
+    </section>
 
-  <section class="timeline-section">
-    <div class="section-label" style="text-align:center;">The Journey</div>
-    <div class="timeline" style="margin-top: 60px;">
+    <section class="timeline-section">
+      <div class="section-label" style="text-align:center;">The Journey</div>
+      <div class="timeline" style="margin-top: 60px;">
 
-      <div class="timeline-item">
-        <div class="timeline-year">2017</div>
-        <div>
-          <div class="timeline-body-title">The First Shipment</div>
-          <p class="timeline-body-text">Started with a rented van, a storage unit in Queens, and $6,000 of product on credit. No storefront. No staff. Just a listing, a phone, and the conviction that the unit economics made sense. They did — barely. But barely was enough to learn.</p>
+        <div class="timeline-item">
+          <div class="timeline-year">2017</div>
+          <div>
+            <div class="timeline-body-title">The First Shipment</div>
+            <p class="timeline-body-text">Started with a rented van, a storage unit in Queens, and $6,000 of product on
+              credit. No storefront. No staff. Just a listing, a phone, and the conviction that the unit economics made
+              sense. They did — barely. But barely was enough to learn.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2018</div>
+          <div>
+            <div class="timeline-body-title">First Real Loss</div>
+            <p class="timeline-body-text">A supplier failed on delivery during peak season. $40,000 of customer orders
+              went unfulfilled. Elliott personally called every customer. Refunded with his own money. It almost wiped
+              him out — and taught him more about operations and trust than any success had.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2019</div>
+          <div>
+            <div class="timeline-body-title">The Warehouse</div>
+            <p class="timeline-body-text">Signed the lease on a 4,000 sq ft warehouse in Brooklyn. The day he signed, he
+              had three months of runway. He built the shelving himself on weekends. By the end of the year, the space
+              was full and he was hiring.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2021</div>
+          <div>
+            <div class="timeline-body-title">Scaling Without Losing It</div>
+            <p class="timeline-body-text">Revenue hit seven figures. But Elliott's days were 15 hours long and his
+              health was declining. He spent six months documenting every process, hiring for character, and rebuilding
+              the operation so it could function without his constant presence. This is when the real business began.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2023</div>
+          <div>
+            <div class="timeline-body-title">The Inner Circle Begins</div>
+            <p class="timeline-body-text">After years of informal mentorship — friends, referrals, chance meetings at
+              the warehouse — Elliott formalized his teaching. Not an online course. Not a podcast. A closed group for
+              serious operators who want direct access to someone who's in it, not just talking about it.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">Now</div>
+          <div>
+            <div class="timeline-body-title">Building What's Next</div>
+            <p class="timeline-body-text">Three businesses. One city. A small, permanent inner circle of people he
+              trusts and teaches. Elliott is not interested in building a personal brand. He's interested in building
+              things — and helping others do the same.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="values-section">
+      <p class="section-label">What He Believes</p>
+      <h2 class="section-title">Principles,<br>Not Motivations.</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-num">01</div>
+          <div class="value-title">Boring is Beautiful</div>
+          <p class="value-text">The best businesses are not exciting to explain at dinner parties. They are reliable,
+            margin-positive, and predictable. Elliott has never chased the flashy play.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">02</div>
+          <div class="value-title">The Body Leads</div>
+          <p class="value-text">Before 6am, before emails, before strategy — the body. Discipline in training translates
+            directly to discipline in business. This is not a metaphor. It is a practice.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">03</div>
+          <div class="value-title">Silence is a Strategy</div>
+          <p class="value-text">Most people reveal too much too soon. Elliott speaks when it matters and moves without
+            announcement. In business as in life, the outcome speaks before you do.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">04</div>
+          <div class="value-title">Operators Only</div>
+          <p class="value-text">He has no interest in teaching spectators. The Inner Circle exists for people building
+            real things — not people gathering information to feel busy.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">05</div>
+          <div class="value-title">Systems Over Heroics</div>
+          <p class="value-text">If the business needs you every day to survive, you don't own a business — you own a job
+            with overhead. Elliott teaches the architecture of independence.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">06</div>
+          <div class="value-title">New York Standard</div>
+          <p class="value-text">This city does not accept excuses. It rewards preparation, resilience, and the ability
+            to move when others freeze. That standard is non-negotiable.</p>
         </div>
       </div>
+    </section>
 
-      <div class="timeline-item">
-        <div class="timeline-year">2018</div>
-        <div>
-          <div class="timeline-body-title">First Real Loss</div>
-          <p class="timeline-body-text">A supplier failed on delivery during peak season. $40,000 of customer orders went unfulfilled. Elliott personally called every customer. Refunded with his own money. It almost wiped him out — and taught him more about operations and trust than any success had.</p>
+    <section class="portrait-section">
+      <div class="portrait-visual">
+        <div class="portrait-visual-inner"></div>
+        <div class="portrait-e">E</div>
+      </div>
+      <div>
+        <p class="portrait-content-eyebrow">In His Own Words</p>
+        <h2 class="portrait-content-title">The Day I Almost Quit Is the Day Everything Changed</h2>
+        <p class="portrait-content-text">It was a Tuesday in February. The warehouse was cold. A deal had fallen
+          through. My operating account had three weeks of runway. I sat in the parking lot for twenty minutes and
+          genuinely considered walking away.</p>
+        <p class="portrait-content-text">I didn't. Not because I was brave — I was terrified. I stayed because I'd
+          already done the hard part: I understood the model. I just had to survive long enough for it to work.</p>
+        <p class="portrait-content-text">Two months later, I signed my largest contract to date. Not because I hustled
+          harder. Because I held the line when the line was hard to hold. That's what I teach in the Inner Circle — not
+          tactics. Temperament.</p>
+        <button class="hero-cta" onclick="showPage('circle')" style="margin-top: 28px;">Join the Inner Circle</button>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-logo">Elliott</div>
+      <div class="footer-tagline">"Build what endures."</div>
+      <div class="footer-copy">© 2024 Elliott. New York.</div>
+    </footer>
+  </div>
+
+  <!-- ===== INNER CIRCLE PAGE ===== -->
+  <div id="circle" class="page">
+
+    <section class="ic-hero">
+      <div class="ic-hero-ring"></div>
+      <div class="ic-hero-content">
+        <p class="ic-hero-eyebrow">By Application Only</p>
+        <h1 class="ic-hero-title">The Inner<br><em
+            style="font-family:'Cormorant Garamond',serif; color:var(--muted-gold);">Circle</em></h1>
+        <p class="ic-hero-sub">A closed community for serious operators. Direct access to Elliott's knowledge, network,
+          and the unfiltered mechanics of building a real business in New York.</p>
+        <button class="hero-cta" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Apply
+          Now</button>
+      </div>
+    </section>
+
+    <section class="ic-benefits">
+      <p class="section-label">What You Receive</p>
+      <h2 class="section-title">Access That<br>Changes Outcomes.</h2>
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <div class="benefit-icon"></div>
+          <div class="benefit-title">Monthly Private Sessions</div>
+          <p class="benefit-text">Small-group calls with Elliott. No slides, no scripts. Real questions about your real
+            business, answered by someone who is actively operating at scale.</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon"></div>
+          <div class="benefit-title">Warehouse Walk-Throughs</div>
+          <p class="benefit-text">Quarterly in-person visits to Elliott's Brooklyn operation. See the systems, the
+            staff, the product flow. Understand at ground level how a scaled business actually functions.</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon"></div>
+          <div class="benefit-title">The Network</div>
+          <p class="benefit-text">Access to a vetted community of builders, suppliers, and investors who Elliott trusts
+            personally. Introductions are made deliberately, not casually.</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon"></div>
+          <div class="benefit-title">The Operator's Playbook</div>
+          <p class="benefit-text">Elliott's personal documentation — SOPs, supplier frameworks, hiring templates,
+            financial models — adapted and shared exclusively with Inner Circle members.</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon"></div>
+          <div class="benefit-title">Deal Review</div>
+          <p class="benefit-text">Submit any deal, contract, or business decision for Elliott's direct feedback. No AI.
+            No junior consultants. His eyes on your specific situation.</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon"></div>
+          <div class="benefit-title">Annual Retreat</div>
+          <p class="benefit-text">One private retreat per year. Location changes. Format does not: small group, long
+            tables, real conversations, and the kind of clarity you can't manufacture remotely.</p>
         </div>
       </div>
+    </section>
 
-      <div class="timeline-item">
-        <div class="timeline-year">2019</div>
-        <div>
-          <div class="timeline-body-title">The Warehouse</div>
-          <p class="timeline-body-text">Signed the lease on a 4,000 sq ft warehouse in Brooklyn. The day he signed, he had three months of runway. He built the shelving himself on weekends. By the end of the year, the space was full and he was hiring.</p>
+    <section class="ic-tiers">
+      <p class="section-label">Membership</p>
+      <h2 class="section-title">Choose Your<br>Level of Access.</h2>
+      <div class="tiers-grid">
+        <div class="tier-card">
+          <div class="tier-label">Entry</div>
+          <div class="tier-name">Associate</div>
+          <div class="tier-price">$297</div>
+          <div class="tier-period">per month</div>
+          <ul class="tier-features">
+            <li>Monthly group Q&A with Elliott</li>
+            <li>Operator's Playbook access</li>
+            <li>Community member directory</li>
+            <li>Monthly market briefing</li>
+          </ul>
+          <button class="tier-btn" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Apply
+            — Associate</button>
+        </div>
+
+        <div class="tier-card featured">
+          <div class="tier-label">Core</div>
+          <div class="tier-name">Operator</div>
+          <div class="tier-price">$697</div>
+          <div class="tier-period">per month</div>
+          <ul class="tier-features">
+            <li>Everything in Associate</li>
+            <li>Bi-weekly small-group sessions</li>
+            <li>Deal review (1 per month)</li>
+            <li>Network introductions</li>
+            <li>Warehouse visit access</li>
+          </ul>
+          <button class="tier-btn" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Apply
+            — Operator</button>
+        </div>
+
+        <div class="tier-card">
+          <div class="tier-label">Premium</div>
+          <div class="tier-name">Principal</div>
+          <div class="tier-price">$1,997</div>
+          <div class="tier-period">per month</div>
+          <ul class="tier-features">
+            <li>Everything in Operator</li>
+            <li>Monthly 1:1 with Elliott (30 min)</li>
+            <li>Unlimited deal review</li>
+            <li>Annual retreat included</li>
+            <li>Priority network access</li>
+          </ul>
+          <button class="tier-btn" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Apply
+            — Principal</button>
         </div>
       </div>
+    </section>
 
-      <div class="timeline-item">
-        <div class="timeline-year">2021</div>
-        <div>
-          <div class="timeline-body-title">Scaling Without Losing It</div>
-          <p class="timeline-body-text">Revenue hit seven figures. But Elliott's days were 15 hours long and his health was declining. He spent six months documenting every process, hiring for character, and rebuilding the operation so it could function without his constant presence. This is when the real business began.</p>
+    <section id="apply">
+      <div class="ic-form-section">
+        <p class="section-label" style="text-align:center;">Application</p>
+        <h2 class="ic-form-title">Begin Your<br>Application</h2>
+        <p class="ic-form-sub">Elliott reviews every application personally. Acceptance is based on where you are, where
+          you're going, and whether the group can genuinely help you get there.</p>
+
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" type="text" placeholder="Your name">
         </div>
-      </div>
 
-      <div class="timeline-item">
-        <div class="timeline-year">2023</div>
-        <div>
-          <div class="timeline-body-title">The Inner Circle Begins</div>
-          <p class="timeline-body-text">After years of informal mentorship — friends, referrals, chance meetings at the warehouse — Elliott formalized his teaching. Not an online course. Not a podcast. A closed group for serious operators who want direct access to someone who's in it, not just talking about it.</p>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="your@email.com">
         </div>
-      </div>
 
-      <div class="timeline-item">
-        <div class="timeline-year">Now</div>
-        <div>
-          <div class="timeline-body-title">Building What's Next</div>
-          <p class="timeline-body-text">Three businesses. One city. A small, permanent inner circle of people he trusts and teaches. Elliott is not interested in building a personal brand. He's interested in building things — and helping others do the same.</p>
+        <div class="form-group">
+          <label class="form-label">Current Annual Revenue</label>
+          <select class="form-select">
+            <option value="" disabled selected>Select range</option>
+            <option>Pre-revenue — building now</option>
+            <option>Under $100K</option>
+            <option>$100K — $500K</option>
+            <option>$500K — $1M</option>
+            <option>$1M — $5M</option>
+            <option>$5M+</option>
+          </select>
         </div>
-      </div>
 
-    </div>
-  </section>
+        <div class="form-group">
+          <label class="form-label">Membership Level</label>
+          <select class="form-select">
+            <option value="" disabled selected>Select tier</option>
+            <option>Associate — $297/mo</option>
+            <option>Operator — $697/mo</option>
+            <option>Principal — $1,997/mo</option>
+          </select>
+        </div>
 
-  <section class="values-section">
-    <p class="section-label">What He Believes</p>
-    <h2 class="section-title">Principles,<br>Not Motivations.</h2>
-    <div class="values-grid">
-      <div class="value-card">
-        <div class="value-num">01</div>
-        <div class="value-title">Boring is Beautiful</div>
-        <p class="value-text">The best businesses are not exciting to explain at dinner parties. They are reliable, margin-positive, and predictable. Elliott has never chased the flashy play.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-num">02</div>
-        <div class="value-title">The Body Leads</div>
-        <p class="value-text">Before 6am, before emails, before strategy — the body. Discipline in training translates directly to discipline in business. This is not a metaphor. It is a practice.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-num">03</div>
-        <div class="value-title">Silence is a Strategy</div>
-        <p class="value-text">Most people reveal too much too soon. Elliott speaks when it matters and moves without announcement. In business as in life, the outcome speaks before you do.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-num">04</div>
-        <div class="value-title">Operators Only</div>
-        <p class="value-text">He has no interest in teaching spectators. The Inner Circle exists for people building real things — not people gathering information to feel busy.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-num">05</div>
-        <div class="value-title">Systems Over Heroics</div>
-        <p class="value-text">If the business needs you every day to survive, you don't own a business — you own a job with overhead. Elliott teaches the architecture of independence.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-num">06</div>
-        <div class="value-title">New York Standard</div>
-        <p class="value-text">This city does not accept excuses. It rewards preparation, resilience, and the ability to move when others freeze. That standard is non-negotiable.</p>
-      </div>
-    </div>
-  </section>
+        <div class="form-group">
+          <label class="form-label">What Are You Building?</label>
+          <textarea class="form-input" rows="4"
+            placeholder="Briefly describe your business, where you are, and what you want to accomplish in the next 12 months."
+            style="resize: vertical;"></textarea>
+        </div>
 
-  <section class="portrait-section">
-    <div class="portrait-visual">
-      <div class="portrait-visual-inner"></div>
-      <div class="portrait-e">E</div>
-    </div>
-    <div>
-      <p class="portrait-content-eyebrow">In His Own Words</p>
-      <h2 class="portrait-content-title">The Day I Almost Quit Is the Day Everything Changed</h2>
-      <p class="portrait-content-text">It was a Tuesday in February. The warehouse was cold. A deal had fallen through. My operating account had three weeks of runway. I sat in the parking lot for twenty minutes and genuinely considered walking away.</p>
-      <p class="portrait-content-text">I didn't. Not because I was brave — I was terrified. I stayed because I'd already done the hard part: I understood the model. I just had to survive long enough for it to work.</p>
-      <p class="portrait-content-text">Two months later, I signed my largest contract to date. Not because I hustled harder. Because I held the line when the line was hard to hold. That's what I teach in the Inner Circle — not tactics. Temperament.</p>
-      <button class="hero-cta" onclick="showPage('circle')" style="margin-top: 28px;">Join the Inner Circle</button>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-logo">Elliott</div>
-    <div class="footer-tagline">"Build what endures."</div>
-    <div class="footer-copy">© 2024 Elliott. New York.</div>
-  </footer>
-</div>
-
-<!-- ===== INNER CIRCLE PAGE ===== -->
-<div id="circle" class="page">
-
-  <section class="ic-hero">
-    <div class="ic-hero-ring"></div>
-    <div class="ic-hero-content">
-      <p class="ic-hero-eyebrow">By Application Only</p>
-      <h1 class="ic-hero-title">The Inner<br><em style="font-family:'Cormorant Garamond',serif; color:var(--muted-gold);">Circle</em></h1>
-      <p class="ic-hero-sub">A closed community for serious operators. Direct access to Elliott's knowledge, network, and the unfiltered mechanics of building a real business in New York.</p>
-      <button class="hero-cta" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Apply Now</button>
-    </div>
-  </section>
-
-  <section class="ic-benefits">
-    <p class="section-label">What You Receive</p>
-    <h2 class="section-title">Access That<br>Changes Outcomes.</h2>
-    <div class="benefits-grid">
-      <div class="benefit-item">
-        <div class="benefit-icon"></div>
-        <div class="benefit-title">Monthly Private Sessions</div>
-        <p class="benefit-text">Small-group calls with Elliott. No slides, no scripts. Real questions about your real business, answered by someone who is actively operating at scale.</p>
+        <button class="form-submit" onclick="submitApplication()">Submit Application</button>
+        <p class="form-note">Applications reviewed within 5–7 business days. Elliott reads each one.</p>
       </div>
-      <div class="benefit-item">
-        <div class="benefit-icon"></div>
-        <div class="benefit-title">Warehouse Walk-Throughs</div>
-        <p class="benefit-text">Quarterly in-person visits to Elliott's Brooklyn operation. See the systems, the staff, the product flow. Understand at ground level how a scaled business actually functions.</p>
-      </div>
-      <div class="benefit-item">
-        <div class="benefit-icon"></div>
-        <div class="benefit-title">The Network</div>
-        <p class="benefit-text">Access to a vetted community of builders, suppliers, and investors who Elliott trusts personally. Introductions are made deliberately, not casually.</p>
-      </div>
-      <div class="benefit-item">
-        <div class="benefit-icon"></div>
-        <div class="benefit-title">The Operator's Playbook</div>
-        <p class="benefit-text">Elliott's personal documentation — SOPs, supplier frameworks, hiring templates, financial models — adapted and shared exclusively with Inner Circle members.</p>
-      </div>
-      <div class="benefit-item">
-        <div class="benefit-icon"></div>
-        <div class="benefit-title">Deal Review</div>
-        <p class="benefit-text">Submit any deal, contract, or business decision for Elliott's direct feedback. No AI. No junior consultants. His eyes on your specific situation.</p>
-      </div>
-      <div class="benefit-item">
-        <div class="benefit-icon"></div>
-        <div class="benefit-title">Annual Retreat</div>
-        <p class="benefit-text">One private retreat per year. Location changes. Format does not: small group, long tables, real conversations, and the kind of clarity you can't manufacture remotely.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="ic-tiers">
-    <p class="section-label">Membership</p>
-    <h2 class="section-title">Choose Your<br>Level of Access.</h2>
-    <div class="tiers-grid">
-      <div class="tier-card">
-        <div class="tier-label">Entry</div>
-        <div class="tier-name">Associate</div>
-        <div class="tier-price">$297</div>
-        <div class="tier-period">per month</div>
-        <ul class="tier-features">
-          <li>Monthly group Q&A with Elliott</li>
-          <li>Operator's Playbook access</li>
-          <li>Community member directory</li>
-          <li>Monthly market briefing</li>
-        </ul>
-        <button class="tier-btn" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Apply — Associate</button>
-      </div>
+    <footer>
+      <div class="footer-logo">Elliott</div>
+      <div class="footer-tagline">"Build what endures."</div>
+      <div class="footer-copy">© 2024 Elliott. New York.</div>
+    </footer>
+  </div>
 
-      <div class="tier-card featured">
-        <div class="tier-label">Core</div>
-        <div class="tier-name">Operator</div>
-        <div class="tier-price">$697</div>
-        <div class="tier-period">per month</div>
-        <ul class="tier-features">
-          <li>Everything in Associate</li>
-          <li>Bi-weekly small-group sessions</li>
-          <li>Deal review (1 per month)</li>
-          <li>Network introductions</li>
-          <li>Warehouse visit access</li>
-        </ul>
-        <button class="tier-btn" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Apply — Operator</button>
-      </div>
+  <!-- Notification -->
+  <div class="notification" id="notification">Application Received</div>
 
-      <div class="tier-card">
-        <div class="tier-label">Premium</div>
-        <div class="tier-name">Principal</div>
-        <div class="tier-price">$1,997</div>
-        <div class="tier-period">per month</div>
-        <ul class="tier-features">
-          <li>Everything in Operator</li>
-          <li>Monthly 1:1 with Elliott (30 min)</li>
-          <li>Unlimited deal review</li>
-          <li>Annual retreat included</li>
-          <li>Priority network access</li>
-        </ul>
-        <button class="tier-btn" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Apply — Principal</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="apply">
-    <div class="ic-form-section">
-      <p class="section-label" style="text-align:center;">Application</p>
-      <h2 class="ic-form-title">Begin Your<br>Application</h2>
-      <p class="ic-form-sub">Elliott reviews every application personally. Acceptance is based on where you are, where you're going, and whether the group can genuinely help you get there.</p>
-
-      <div class="form-group">
-        <label class="form-label">Full Name</label>
-        <input class="form-input" type="text" placeholder="Your name">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Email Address</label>
-        <input class="form-input" type="email" placeholder="your@email.com">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Current Annual Revenue</label>
-        <select class="form-select">
-          <option value="" disabled selected>Select range</option>
-          <option>Pre-revenue — building now</option>
-          <option>Under $100K</option>
-          <option>$100K — $500K</option>
-          <option>$500K — $1M</option>
-          <option>$1M — $5M</option>
-          <option>$5M+</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Membership Level</label>
-        <select class="form-select">
-          <option value="" disabled selected>Select tier</option>
-          <option>Associate — $297/mo</option>
-          <option>Operator — $697/mo</option>
-          <option>Principal — $1,997/mo</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">What Are You Building?</label>
-        <textarea class="form-input" rows="4" placeholder="Briefly describe your business, where you are, and what you want to accomplish in the next 12 months." style="resize: vertical;"></textarea>
-      </div>
-
-      <button class="form-submit" onclick="submitApplication()">Submit Application</button>
-      <p class="form-note">Applications reviewed within 5–7 business days. Elliott reads each one.</p>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-logo">Elliott</div>
-    <div class="footer-tagline">"Build what endures."</div>
-    <div class="footer-copy">© 2024 Elliott. New York.</div>
-  </footer>
-</div>
-
-<!-- Notification -->
-<div class="notification" id="notification">Application Received</div>
-
-<script>
-  function showPage(pageId) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById(pageId).classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function submitApplication() {
-    const name = document.querySelector('.form-input[type="text"]').value;
-    const email = document.querySelector('.form-input[type="email"]').value;
-    if (!name || !email) {
-      alert('Please fill in your name and email.');
-      return;
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    const notif = document.getElementById('notification');
-    notif.classList.add('show');
-    setTimeout(() => notif.classList.remove('show'), 3500);
-    // Reset form
-    document.querySelectorAll('.form-input, .form-select').forEach(el => el.value = '');
-  }
 
-  // Subtle parallax on hero
-  const hero = document.querySelector('.hero');
-  if (hero) {
-    window.addEventListener('scroll', () => {
-      if (document.getElementById('home').classList.contains('active')) {
-        const offset = window.scrollY;
-        const accent = document.querySelector('.hero-accent');
-        if (accent) accent.style.transform = `translateY(${offset * 0.1}px)`;
+    async function submitApplication() {
+      const name = document.querySelector('.form-input[type="text"]').value;
+      const email = document.querySelector('.form-input[type="email"]').value;
+      const selects = document.querySelectorAll('.form-select');
+      const revenue = selects[0] ? selects[0].value : '';
+      const tier = selects[1] ? selects[1].value : '';
+      const description = document.querySelector('textarea.form-input').value;
+
+      if (!name || !email) {
+        alert('Please fill in your name and email.');
+        return;
       }
-    });
-  }
-</script>
+
+      const btn = document.querySelector('.form-submit');
+      const originalText = btn.innerText;
+      btn.innerText = 'Submitting...';
+      btn.disabled = true;
+
+      try {
+        await fetch('https://services.leadconnectorhq.com/hooks/ugg4v4G1WJMtqGcWFUp5/webhook-trigger/c5a8085f-0a03-41ae-b51e-72cf7dd6f26b', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, revenue, tier, description })
+        });
+
+        const notif = document.getElementById('notification');
+        notif.classList.add('show');
+        setTimeout(() => notif.classList.remove('show'), 3500);
+
+        document.querySelectorAll('.form-input, .form-select').forEach(el => el.value = '');
+      } catch (e) {
+        alert('Connection error. Could not submit application.');
+      } finally {
+        btn.innerText = originalText;
+        btn.disabled = false;
+      }
+    }
+
+    // Subtle parallax on hero
+    const hero = document.querySelector('.hero');
+    if (hero) {
+      window.addEventListener('scroll', () => {
+        if (document.getElementById('home').classList.contains('active')) {
+          const offset = window.scrollY;
+          const accent = document.querySelector('.hero-accent');
+          if (accent) accent.style.transform = `translateY(${offset * 0.1}px)`;
+        }
+      });
+    }
+  </script>
 </body>
+
 </html>
