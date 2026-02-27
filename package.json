@@ -1,0 +1,12 @@
+{
+    "name": "elliott-website",
+    "version": "1.0.0",
+    "description": "STATIC HTML WEBSITE FOR ELLIOTT",
+    "main": "index.html",
+    "scripts": {
+          "dev": "npx serve ."
+    },
+    "keywords": [],
+    "author": "Elliott",
+    "license": "ISC"
+}
